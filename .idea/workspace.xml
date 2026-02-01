@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="662a0732-3bbd-4ca0-af74-aa74d5deb2d8" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/api-gateway-app/src/main/java/com/divyajyoti/api_gateway/configs/ObservationConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cloud-config-server-app/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/configs/ObservationConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/utils/ConfigServerSourcesUtility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/utils/HttpClientUtility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/group-management-app/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/security-app/.gitattributes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/security-app/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/security-app/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/security-app/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/security-app/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/security-app/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/security-app/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/configs/ObservationConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/user-management-app/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/expense-sharing-backend-app.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/expense-sharing-backend-app.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/group_management_0_0_1_SNAPSHOT.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/uiDesigner.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway-app/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway-app/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway-app/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway-app/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/group-management-app/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/group-management-app/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/aops/RestExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/aops/RestExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/configs/GroupManagementServiceConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/configs/GroupManagementServiceConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/rests/controllers/GroupManagementController.java" beforeDir="false" afterPath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/rests/controllers/GroupManagementController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/services/GroupManagementService.java" beforeDir="false" afterPath="$PROJECT_DIR$/group-management-app/src/main/java/com/divyajyoti/group_management/services/GroupManagementService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/group-management-app/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/service-registry-app/src/main/java/com/divyajyoti/service_registry/service_registry_app/ServiceRegistryAppApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/service-registry-app/src/main/java/com/divyajyoti/service_registry/ServiceRegistryApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service-registry-app/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/service-registry-app/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service-registry-app/src/test/java/com/divyajyoti/service_registry/service_registry_app/ServiceRegistryAppApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/service-registry-app/src/test/java/com/divyajyoti/service_registry/ServiceRegistryAppApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user-management-app/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/user-management-app/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/UserManagementApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/UserManagementApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/aops/RestExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/aops/RestExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/rests/controllers/UserManagementController.java" beforeDir="false" afterPath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/rests/controllers/UserManagementController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/rests/exceptions/GenericRestException.java" beforeDir="false" afterPath="$PROJECT_DIR$/user-management-app/src/main/java/com/divyajyoti/user_management/rests/exceptions/GenericRestException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user-management-app/src/main/resources/application.properties" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Linux-Maniac"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Linux-Maniac/expense-sharing-app.git",
+    "accountId": "0e96d85b-27b5-4995-8713-9e5adccdbc6d"
+  }
+}]]></component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 6
+}]]></component>
+  <component name="ProjectId" id="394iRWuBs45LllLvbyOh3DNJa8I" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHELLCHECK.PATH": "C:\\Users\\Administrator\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.3\\plugins\\Shell Script\\shellcheck.exe",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Development/expense-sharing-application/expense-sharing-backend-app",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="662a0732-3bbd-4ca0-af74-aa74d5deb2d8" name="Changes" comment="" />
+      <created>1769961736238</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1769961736238</updated>
+    </task>
+    <servers />
+  </component>
+</project>

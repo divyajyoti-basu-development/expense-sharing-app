@@ -2,29 +2,36 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
-      <profile default="true" name="Default" enabled="true" />
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="service-registry-app" />
-        <module name="user-management-app" />
         <module name="api-gateway-app" />
+        <module name="user-management-app" />
         <module name="expense-management-app" />
+        <module name="security-app" />
         <module name="group-management-app" />
       </profile>
+      <profile name="Annotation profile for cloud-config-server-app" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar" />
+        </processorPath>
+        <module name="cloud-config-server-app" />
+      </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="user-management" target="21" />
-    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="api-gateway-app" options="-parameters" />
+      <module name="cloud-config-server-app" options="-parameters" />
       <module name="expense-management-app" options="-parameters" />
       <module name="group-management-app" options="-parameters" />
+      <module name="security-app" options="-parameters" />
       <module name="service-registry-app" options="-parameters" />
-      <module name="user-management" options="-parameters" />
       <module name="user-management-app" options="-parameters" />
     </option>
   </component>

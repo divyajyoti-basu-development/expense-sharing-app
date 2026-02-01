@@ -4,6 +4,7 @@ import com.divyajyoti.group_management.dtos.GroupRequestDto;
 import com.divyajyoti.group_management.dtos.ResponseStatusDto;
 import com.divyajyoti.group_management.dtos.UserDto;
 import com.divyajyoti.group_management.services.GroupManagementService;
+import io.micrometer.observation.annotation.Observed;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +13,8 @@ import org.springframework.web.bind.annotation.*;
 import java.math.BigInteger;
 
 @RestController
-@RequestMapping("/group-management")
+@RequestMapping("/operations")
+@Observed
 public class GroupManagementController {
 
     private final GroupManagementService groupManagementService;
@@ -23,6 +25,8 @@ public class GroupManagementController {
     }
 
     @PutMapping("/new-group")
+    @Observed(name = "group.service",
+              contextualName = "group-management-service")
     public ResponseEntity<?> createGroup(@RequestBody GroupRequestDto groupData) {
         ResponseStatusDto responseStatusDto = groupManagementService.createGroup(groupData);
         return new ResponseEntity<>(responseStatusDto, HttpStatus.CREATED);

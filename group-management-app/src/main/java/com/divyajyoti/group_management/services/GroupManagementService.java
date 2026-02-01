@@ -11,14 +11,14 @@ import com.divyajyoti.group_management.models.UserModel;
 import com.divyajyoti.group_management.repositories.GroupEntityRepository;
 import com.divyajyoti.group_management.repositories.GroupMemberEntityRepository;
 import com.divyajyoti.group_management.rests.exceptions.GenericRestException;
+import com.divyajyoti.group_management.utils.ConfigServerSourcesUtility;
+import com.divyajyoti.group_management.utils.HttpClientUtility;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.*;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.HttpServerErrorException;
-import org.springframework.web.client.ResourceAccessException;
-import org.springframework.web.client.RestTemplate;
 
 import java.math.BigInteger;
 import java.util.*;
@@ -32,20 +32,29 @@ public class GroupManagementService {
 
     private final GroupMemberEntityRepository groupMemberEntityRepository;
 
-    private final RestTemplate restTemplate;
+    private final HttpClientUtility httpClientUtility;
+
+    private final ConfigServerSourcesUtility configServerSourcesUtility;
 
     @Autowired
     public GroupManagementService(GroupEntityRepository groupEntityRepository,
-                                  RestTemplate restTemplate,
-                                  GroupMemberEntityRepository groupMemberEntityRepository) {
+                                  HttpClientUtility httpClientUtility,
+                                  GroupMemberEntityRepository groupMemberEntityRepository,
+                                  ConfigServerSourcesUtility configServerSourcesUtility) {
         this.groupEntityRepository = groupEntityRepository;
-        this.restTemplate = restTemplate;
+        this.httpClientUtility = httpClientUtility;
         this.groupMemberEntityRepository = groupMemberEntityRepository;
+        this.configServerSourcesUtility = configServerSourcesUtility;
     }
 
     public ResponseStatusDto createGroup(GroupRequestDto groupData) {
         GroupEntity savedGroupEntity = saveGroupEntity(groupData.getName());
         List<UserModel> userModelList = getUsersList(groupData);
+
+        byte a = 6;
+        byte b = 5;
+        byte c = 7;
+        int  sum = b + c;
 
         List<GroupMemberEntity> groupMembers = userModelList.stream()
                 .map(user -> {
@@ -100,36 +109,6 @@ public class GroupManagementService {
         return details;
     }
 
-    // Generalized method for making any REST call
-    private <T> ResponseEntity<?> makeRestCall(String url, HttpMethod method, Object requestBody, Class<T> responseType) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
-        HttpEntity<Object> entity = new HttpEntity<>(requestBody, headers);
-        ResponseEntity<?> response;
-        try {
-            // Attempt to make the REST call
-            response = restTemplate.exchange(url, method, entity, responseType);
-            return response;
-        } catch (HttpClientErrorException | HttpServerErrorException e) {
-            // Handle 4xx or 5xx status codes (Client or Server Errors)
-            String errorMessage = String.format("HTTP Error: %s - %s for URL: %s. Response: %s", e.getStatusCode(), e.getMessage(), url, e.getResponseBodyAsString());
-            log.error(errorMessage, e);
-            response = new ResponseEntity<>(errorMessage, (HttpStatus) e.getStatusCode());
-            return response;
-        } catch (ResourceAccessException e) {
-            // Handle network issues, timeouts, etc.
-            String errorMessage = String.format("Network error or timeout occurred while calling URL: %s. Error: %s", url, e.getMessage());
-            log.error(errorMessage, e);
-            throw new GenericRestException("NETWORK ERROR OR TIMEOUT OCCURRED", HttpStatus.GATEWAY_TIMEOUT);
-        } catch (Exception e) {
-            // Catch any other general exceptions
-            String errorMessage = String.format("An unexpected error occurred while making REST call to URL: %s. Error: %s", url, e.getMessage());
-            log.error(errorMessage, e);
-            throw new GenericRestException("UNEXPECTED ERROR OCCURRED", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-
-
     public ResponseStatusDto getGroupMembers(BigInteger id) {
         GroupEntity groupEntity = getGroupEntity(id);
 
@@ -161,8 +140,8 @@ public class GroupManagementService {
                 .collect(Collectors.toList());
 
         // Use the generalized method for any REST call (by ID)
-        ResponseEntity<?> response = makeRestCall("http://USER-MANAGEMENT-APP/user-management/user-details-list/by-id",
-                HttpMethod.POST, userIdsList, GetUsersListFromUserServiceRespModel.class);
+        ResponseEntity<?> response = httpClientUtility.restHandler(configServerSourcesUtility.getUriUserServiceGetUserDetailsListById(), HttpMethod.POST,
+                userIdsList, GetUsersListFromUserServiceRespModel.class);
 
         if (response.getStatusCode().is5xxServerError())
             throw new GenericRestException("SERVER ERROR IN FETCHING USER DETAILS", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -183,10 +162,12 @@ public class GroupManagementService {
                 .collect(Collectors.toList());
 
         // Use the generalized method for any REST call (by contact)
-        ResponseEntity<?> response = makeRestCall("http://USER-MANAGEMENT-APP/user-management/user-details-list/by-contact",
-                HttpMethod.POST, contactsList, GetUsersListFromUserServiceRespModel.class);
+        log.info("MAKING HTTP REST CALL TO USER SERVICE TO GET USER DETAILS BY CONTACT");
+        ResponseEntity<?> response = httpClientUtility.restHandler(configServerSourcesUtility.getUriUserServiceGetUserDetailsListById(), HttpMethod.POST,
+                contactsList, GetUsersListFromUserServiceRespModel.class);
+        log.info("GOT RESPONSE FROM USER-SERVICE FOR USER DETAILS BY CONTACT");
 
-        if (response.getStatusCode().is5xxServerError())
+        if (response.getStatusCode().is5xxServerError() || response.getStatusCode().is4xxClientError())
             throw new GenericRestException("SERVER ERROR IN FETCHING USER DETAILS", HttpStatus.INTERNAL_SERVER_ERROR);
 
         ResponseEntity<GetUsersListFromUserServiceRespModel> typedResponse =
@@ -204,16 +185,14 @@ public class GroupManagementService {
         // Validate users exist in the fetched data
         validateUsersExist(groupData.getMembers(), fetchedUserContactsSet);
 
-        return userList;
-    }
+        return userList;    }
 
     private void validateUsersExist(List<UserDto> userDtos, Set<String> fetchedUserContactsSet) {
         for (UserDto userDto : userDtos) {
             if (!fetchedUserContactsSet.contains(userDto.getContact())) {
                 throw new GenericRestException("USER DOES NOT EXIST: " + userDto.getName(), HttpStatus.INTERNAL_SERVER_ERROR);
             }
-        }
-    }
+        }    }
 
     public ResponseStatusDto addMember(UserDto memberData, BigInteger groupId) {
         GroupEntity groupEntity = getGroupEntity(groupId);
@@ -228,8 +207,8 @@ public class GroupManagementService {
         List<String> contactList = Collections.singletonList(contact);
 
         // Use the generalized method for any REST call (by contact)
-        ResponseEntity<?> response = makeRestCall("http://USER-MANAGEMENT-APP/user-management/user-details-list/by-contact",
-                HttpMethod.POST, contactList, GetUsersListFromUserServiceRespModel.class);
+        ResponseEntity<?> response = httpClientUtility.restHandler(configServerSourcesUtility.getUriUserServiceGetUserDetailsListByContact(), HttpMethod.POST,
+                contactList, GetUsersListFromUserServiceRespModel.class);
 
         if (response.getStatusCode().is5xxServerError())
             throw new GenericRestException("SERVER ERROR IN FETCHING USER DETAILS", HttpStatus.INTERNAL_SERVER_ERROR);

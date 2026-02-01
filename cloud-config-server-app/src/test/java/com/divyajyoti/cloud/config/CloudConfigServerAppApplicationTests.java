@@ -1,10 +1,10 @@
-package com.divyajyoti.service_registry.service_registry_app;
+package com.divyajyoti.cloud.config;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ServiceRegistryAppApplicationTests {
+class CloudConfigServerAppApplicationTests {
 
 	@Test
 	void contextLoads() {

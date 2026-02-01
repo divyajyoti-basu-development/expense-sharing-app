@@ -19,6 +19,8 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
         Map<String, Object> respData = new HashMap<>();
         respData.put("message", genericException.getMessage());
         respData.put("timestamp", LocalDateTime.now());
-        return new ResponseEntity<>(respData, genericException.getHttpStatus());
+        return ResponseEntity.status(genericException.getHttpStatus())
+                .headers(genericException.getHttpHeaders()).body(respData);
     }
+
 }

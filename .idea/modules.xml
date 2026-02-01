@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/expense-sharing-backend-app.iml" filepath="$PROJECT_DIR$/.idea/expense-sharing-backend-app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/security-app/security-app.iml" filepath="$PROJECT_DIR$/security-app/security-app.iml" />
     </modules>
   </component>
 </project>

@@ -1,6 +1,12 @@
 server:
   port: 8989
 
+logging:
+  level:
+    sql: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+
 spring:
   application:
     name: api-gateway-app
@@ -89,7 +95,13 @@ management:
         resilience4j:
           circuitbreaker:
             calls: true
+  tracing:
+    sampling:
+      probability: 1.0
 
 eureka:
   instance:
     hostname: localhost
+
+
+
